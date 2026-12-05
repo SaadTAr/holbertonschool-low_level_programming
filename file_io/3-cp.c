@@ -49,7 +49,14 @@ int main(int ac, char *av[])
 }
 
 /**
- * copy_file - copies data between files
+ * copy_file - copies the content of one file descriptor to another
+ * @fd_from: file descriptor to read from
+ * @fd_to: file descriptor to write to
+ * @file_from: name of the source file (used in error messages)
+ * @file_to: name of the destination file (used in error messages)
+ *
+ * Description: reads 1024 bytes at a time. Exits with 98 if a read
+ * fails and with 99 if a write fails.
  */
 void copy_file(int fd_from, int fd_to, char *file_from, char *file_to)
 {
@@ -76,7 +83,10 @@ void copy_file(int fd_from, int fd_to, char *file_from, char *file_to)
 }
 
 /**
- * close_fd - closes file descriptor
+ * close_fd - closes a file descriptor
+ * @fd: the file descriptor to close
+ *
+ * Description: exits with 100 if the file descriptor can't be closed.
  */
 void close_fd(int fd)
 {
